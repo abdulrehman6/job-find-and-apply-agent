@@ -1,0 +1,43 @@
+# Dependencies
+/vendor
+/node_modules
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+auth.json
+
+# Laravel storage logs and runtime files
+/storage/logs
+/storage/*.key
+/storage/framework/cache/data
+/storage/framework/sessions
+/storage/framework/views
+/storage/pail
+
+# Uploaded CVs (never commit personal documents)
+/storage/app/private/cvs
+/storage/app/private/*.pdf
+
+# Public build artifacts that must not be regenerated on the server
+/public/hot
+/public/storage
+
+# PHP / test caches
+.phpunit.result.cache
+.phpunit.cache
+.php-cs-fixer.cache
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+*.swp
+*.swo
+
+# Node logs
+npm-debug.log
+yarn-error.log
+.pnpm-debug.log
