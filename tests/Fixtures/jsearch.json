@@ -1,0 +1,10 @@
+{
+  "job_title": "AI Developer",
+  "employer_name": "Acme",
+  "job_city": "Dubai",
+  "job_country": "AE",
+  "job_description": "Build Laravel and LangChain services. Send a CV to apply@acme.test.",
+  "job_apply_link": "https://example.com/jobs/ai-developer?utm_source=test",
+  "job_is_remote": false,
+  "job_posted_at_datetime_utc": "2026-11-30T12:00:00Z"
+}
