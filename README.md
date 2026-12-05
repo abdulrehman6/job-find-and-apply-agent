@@ -15,8 +15,8 @@ flowchart TD
     cron[Every-minute cron] --> schedule[schedule:run]
     schedule --> discover[jobpilot:run batches of 5]
     schedule --> worker["queue:work --stop-when-empty --max-time=50"]
-    discover --> sources[JSearch, Remotive, Remote OK, WWR, Adzuna]
-    sources --> filter[48h freshness, keywords, deal-breakers]
+    discover --> sources[JSearch, Remotive, Remote OK, WWR, Adzuna, Indeed, LinkedIn]
+    sources --> filter[Posting age in weeks and days, keywords, deal-breakers]
     filter --> llm[Gemini, Groq fallback]
     llm --> mail[Approval email and dashboard]
     mail --> decision{Approve?}

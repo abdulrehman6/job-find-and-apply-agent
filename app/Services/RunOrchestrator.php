@@ -191,11 +191,17 @@ class RunOrchestrator
     {
         $profile = Profile::query()->firstOrFail();
         $jobs = $this->sources->get($source)->fetch($query);
-        $hours = (int) config('jobpilot.freshness_hours', 48);
+        $days = PostingAge::totalDays(
+            $this->settings->int('max_posting_age_weeks', 0),
+            $this->settings->int('max_posting_age_days', (int) config('jobpilot.max_posting_age_days', 7)),
+        );
+        if ($days < 1) {
+            $days = 7;
+        }
 
         foreach ($jobs as $job) {
             $stats['found']++;
-            if ($job->postedAt && $job->postedAt->lt(now()->subHours($hours))) {
+            if ($job->postedAt && $job->postedAt->lt(now()->subDays($days))) {
                 $this->insert($run, $job, JobStatus::Skipped, 'stale');
                 $stats['stale']++;
                 continue;

@@ -63,7 +63,7 @@ return [
         ],
     ],
 
-    'freshness_hours' => 48,
+    'max_posting_age_days' => 7,
     'approval_hours' => 48,
     'description_limit' => 3000,
     'batch_size' => 5,
