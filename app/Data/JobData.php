@@ -19,4 +19,19 @@ final class JobData
         public readonly string $source,
         public readonly ?CarbonInterface $postedAt,
     ) {}
+
+    public function withSource(string $source): self
+    {
+        return new self(
+            title: $this->title,
+            company: $this->company,
+            location: $this->location,
+            workType: $this->workType,
+            description: $this->description,
+            jobLink: $this->jobLink,
+            applyEmail: $this->applyEmail,
+            source: $source,
+            postedAt: $this->postedAt,
+        );
+    }
 }

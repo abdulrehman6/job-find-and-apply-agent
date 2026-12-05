@@ -9,6 +9,9 @@
             @if ($run->error)<p>{{ $run->error }}</p>@endif
             @if ($run->stats)
                 <p>Found {{ $run->stats['found'] ?? 0 }}, new {{ $run->stats['inserted'] ?? 0 }}, scored {{ $run->stats['scored'] ?? 0 }}, pending {{ $run->stats['pending_approval'] ?? 0 }}, failed sources {{ count($run->stats['failed_sources'] ?? []) }}.</p>
+                @foreach (array_slice($run->stats['failed_sources'] ?? [], 0, 5) as $failure)
+                    <p>{{ $failure['source'] ?? 'source' }}: {{ $failure['error'] ?? '' }}</p>
+                @endforeach
             @endif
         </div>
     @endforeach

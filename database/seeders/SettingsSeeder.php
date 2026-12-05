@@ -12,6 +12,8 @@ class SettingsSeeder extends Seeder
         $settings = app(SettingsStore::class);
         $defaults = [
             'min_score' => 70,
+            'max_posting_age_weeks' => 0,
+            'max_posting_age_days' => 7,
             'dry_run' => true,
             'run_time' => '08:00',
             'timezone' => 'Asia/Karachi',
@@ -22,6 +24,8 @@ class SettingsSeeder extends Seeder
                 'remoteok' => true,
                 'wwr' => true,
                 'adzuna' => true,
+                'indeed' => true,
+                'linkedin' => true,
             ],
             'queries' => [
                 'AI developer Dubai',
@@ -40,6 +44,14 @@ class SettingsSeeder extends Seeder
         foreach ($defaults as $key => $value) {
             if ($settings->get($key) === null) {
                 $settings->set($key, $value);
+            }
+        }
+
+        $stored = $settings->get('sources', []);
+        if (is_array($stored)) {
+            $merged = $stored + $defaults['sources'];
+            if ($merged !== $stored) {
+                $settings->set('sources', $merged);
             }
         }
     }

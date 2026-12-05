@@ -62,6 +62,8 @@ Open Settings to turn sources on or off. The keys themselves are typed into the 
 3. Subscribe to the free plan.
 4. Copy the `X-RapidAPI-Key` into `JSEARCH_API_KEY`.
 
+Indeed and LinkedIn in Settings use this same key. They keep only listings published on those sites. Approving one still does not fill in the site's form.
+
 ### Gemini
 
 1. Open https://aistudio.google.com/apikey

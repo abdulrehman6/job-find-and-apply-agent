@@ -14,6 +14,8 @@ class SourceRegistry
         private readonly RemoteOkSource $remoteOk,
         private readonly WeWorkRemotelySource $weWorkRemotely,
         private readonly AdzunaSource $adzuna,
+        private readonly IndeedSource $indeed,
+        private readonly LinkedInSource $linkedin,
     ) {}
 
     /**
@@ -27,6 +29,8 @@ class SourceRegistry
             $this->remoteOk->name() => $this->remoteOk,
             $this->weWorkRemotely->name() => $this->weWorkRemotely,
             $this->adzuna->name() => $this->adzuna,
+            $this->indeed->name() => $this->indeed,
+            $this->linkedin->name() => $this->linkedin,
         ];
     }
 
